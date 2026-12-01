@@ -6,6 +6,7 @@ ARG go_version=1.26.11
 
 # Build the spiffe-helper binary
 FROM --platform=$BUILDPLATFORM golang:${go_version}-alpine AS base
+ARG TARGETOS TARGETARCH
 WORKDIR /workspace
 
 # Copy the Go Modules manifests
@@ -20,7 +21,7 @@ RUN go mod download
 COPY main.go main.go
 
 # Build
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=${BUILDPLATFORM} go build -a -o spiffe-jwt ./main.go
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -a -o spiffe-jwt ./main.go
 
 # Third-party source for the notices in THIRD-PARTY.txt: vendor the exact module set
 # that was just compiled and pack it (see /usr/share/oss-source in the final stage)
