@@ -5,7 +5,7 @@ Image:        spiffe-jwt (the image tag identifies the build: release tag for th
 Published to: ghcr.io/centml/spiffe-jwt (public) and nvcr.io/0808839837694695/spiffe-jwt (private)
 Built from:   github.com/CentML/spiffe-jwt
 Inventory as of: github.com/CentML/spiffe-jwt @ v1.0.9 (2026-12-01); regenerate this file whenever go.mod changes
-Base image:   nvcr.io/nvidia/distroless/static:v4.0.0 — NVIDIA-provided base; the notices for its own contents are carried by the base image itself and are not repeated here.
+Base image:   nvcr.io/nvidia/distroless/static:v4.2.2 — NVIDIA-provided base; the notices for its own contents are carried by the base image itself and are not repeated here.
 Binaries:     /spiffe-jwt (static Go build, CGO_ENABLED=0, go1.26.11; nothing else is added to the base image)
 
 SOURCE CODE

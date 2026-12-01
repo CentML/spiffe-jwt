@@ -28,7 +28,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -a -o spiffe-jw
 RUN go mod vendor && tar -czf /workspace/third-party-src.tar.gz -C /workspace vendor
 
 # OSRB-approved base; CGO_ENABLED=0 binary needs no libc. Runs as non-root uid 1000.
-FROM nvcr.io/nvidia/distroless/static:v4.0.0
+FROM nvcr.io/nvidia/distroless/static:v4.2.2
 WORKDIR /
 
 # Install binary
