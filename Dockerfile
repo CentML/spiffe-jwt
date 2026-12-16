@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
-# Set default go_version to 1.26.11 (must satisfy the `go` directive in go.mod;
+# Set default go_version to 1.26.12 (must satisfy the `go` directive in go.mod;
 # the golang images set GOTOOLCHAIN=local, so Go will not auto-fetch a newer one)
-ARG go_version=1.26.11
+ARG go_version=1.26.12
 
 # Build the spiffe-helper binary
 FROM --platform=$BUILDPLATFORM golang:${go_version}-alpine AS base
@@ -28,7 +28,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -a -o spiffe-jw
 RUN go mod vendor && tar -czf /workspace/third-party-src.tar.gz -C /workspace vendor
 
 # OSRB-approved base; CGO_ENABLED=0 binary needs no libc. Runs as non-root uid 1000.
-FROM nvcr.io/nvidia/distroless/static:v4.2.2
+FROM nvcr.io/nvidia/distroless/static:v4.2.3
 WORKDIR /
 
 # Install binary
